@@ -1,0 +1,46 @@
+function fs_consts = get_new_smallconsts(bu, F, epe, ept, kapi, etau, ru, rs, Ti, e_p)
+    
+    di = Ti(1,:);
+    ci = Ti(2,:);
+    ti = Ti(3,:);
+
+    % First constants
+    nei = ( ept*di.*ci./ti )';
+    nbi = ( epe*kapi*di.*ci )';
+    niu = ( epe*etau*di )';
+    nij = ept*di./ti';
+    mus = ( ept*2*norm(ru-rs)./((3e8)*ti ) )';
+
+    % Fractional constants decision-computation
+    
+    iF = 1./(F + e_p);
+    % iF(F==0) = 0;
+    
+    ri0 = 1.*iF(:,1);
+    ria = bu(:,1);
+    rif = F(:,1).^2;
+    rii = bu(:,1).*iF(:,1);
+    riu = bu(:,1).*iF(:,2);
+    rih = bu(:,2).*iF(:,3);
+    riuh = bu(:,2).*iF(:,2);
+    ris = bu(:,3).*iF(:,4);
+    rius = bu(:,3).*iF(:,2);
+    
+    fs_consts = struct(...
+        'nei',    nei,...
+        'nbi',    nbi,...
+        'niu',    niu,...
+        'nij',    nij,...
+        'mus',    mus,...
+        'ri0',    ri0,...
+        'ria',    ria,...
+        'rif',    rif,...
+        'rii',    rii,...
+        'riu',    riu,...
+        'rih',    rih,...
+        'riuh',   riuh,...
+        'ris',    ris,...
+        'rius',   rius);
+    
+
+end

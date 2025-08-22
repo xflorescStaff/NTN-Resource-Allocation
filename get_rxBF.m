@@ -1,0 +1,17 @@
+function [V, G] = get_rxBF(piu, Hiu, Pnu)
+    
+    Mup = size(Hiu,1);
+    I   = size(Hiu,2);
+    B   = size(Hiu,3);
+    V   = zeros(size(Hiu));
+    G   = zeros(I,I,B);
+    
+    for bi = 1:B
+        M = (Hiu(:,:,bi)*diag(piu(:,bi))*Hiu(:,:,bi)') + (Pnu*eye(Mup));
+        V(:,:,bi) = pinv(M)*Hiu(:,:,bi)*diag(piu(:,bi));
+        Gb = V(:,:,bi)'*Hiu(:,:,bi);
+        G(:,:,bi) = abs(Gb).^2;
+         
+    end
+
+end
